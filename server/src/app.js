@@ -5,6 +5,13 @@ import cookieParser from 'cookie-parser';
 import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { issueCsrfToken } from './middleware/csrf.js';
+import authRoutes from './routes/authRoutes.js';
+import registrationRoutes from './routes/registrationRoutes.js';
+import authorityRoutes from './routes/authorityRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
+import configurationRoutes from './routes/configurationRoutes.js';
+import administrationRoutes from './routes/administrationRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -20,6 +27,7 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: false, limit: '1mb' }));
   app.use(cookieParser());
+  app.use(issueCsrfToken);
 
   app.get('/health', (req, res) => {
     res.json({
@@ -32,13 +40,12 @@ export function createApp() {
     });
   });
 
-  app.use('/api/v1', (req, res) => {
-    res.status(501).json({
-      success: false,
-      message: 'API modules are being initialized',
-      code: 'NOT_IMPLEMENTED'
-    });
-  });
+  app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/registrations', registrationRoutes);
+  app.use('/api/v1', authorityRoutes);
+  app.use('/api/v1/reports', reportRoutes);
+  app.use('/api/v1', configurationRoutes);
+  app.use('/api/v1', administrationRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

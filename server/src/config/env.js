@@ -14,6 +14,7 @@ const schema = z.object({
   JWT_REFRESH_EXPIRY: z.string().default('7d'),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
   SCHOOL_TIMEZONE: z.string().default('Asia/Kolkata'),
+  DNS_SERVERS: z.string().default('1.1.1.1,8.8.8.8'),
   MAX_FILE_SIZE_MB: z.coerce.number().positive().default(10),
   CSRF_COOKIE_NAME: z.string().default('edrs_csrf'),
   CSRF_HEADER_NAME: z.string().default('x-edrs-csrf'),
@@ -22,7 +23,13 @@ const schema = z.object({
   SMTP_PORT: z.coerce.number().int().positive().default(587),
   SMTP_USER: z.string().optional().default(''),
   SMTP_PASS: z.string().optional().default(''),
-  SMTP_FROM: z.string().optional().default('')
+  SMTP_FROM: z.string().optional().default(''),
+  INITIAL_DIRECTOR_ID: z.string().optional().default(''),
+  INITIAL_DIRECTOR_EMAIL: z.string().optional().default(''),
+  INITIAL_DIRECTOR_PASSWORD: z.string().optional().default(''),
+  INITIAL_PRINCIPAL_ID: z.string().optional().default(''),
+  INITIAL_PRINCIPAL_EMAIL: z.string().optional().default(''),
+  INITIAL_PRINCIPAL_PASSWORD: z.string().optional().default('')
 });
 
 const parsed = schema.safeParse(process.env);

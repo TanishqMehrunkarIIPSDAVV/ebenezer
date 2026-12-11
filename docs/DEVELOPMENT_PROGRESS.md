@@ -2,15 +2,15 @@
 
 | Phase | Status | Verification |
 |---|---|---|
-| 1. Project initialization and database connection | In progress | Workspace and dependencies being initialized |
-| 2. Authentication and initial administrators | Pending | Not started |
-| 3. Registration, users, departments and hierarchy | Pending | Not started |
-| 4. Categories, templates and assignments | Pending | Not started |
-| 5. Excel storage, preview, review and versions | Pending | Not started |
-| 6. Dashboards and analytics | Pending | Not started |
-| 7. Notifications, audit, settings and holidays | Pending | Not started |
-| 8. UI/accessibility | Pending | Not started |
-| 9. Security tests and documentation | Pending | Not started |
+| 1. Project initialization and database connection | Complete | Monorepo, Mongo/GridFS config, health route and build verified |
+| 2. Authentication and initial administrators | Implemented | Login, refresh, logout, registration and seed script |
+| 3. Registration, users, departments and hierarchy | Implemented | Atomic approval, CRUD, reporting hierarchy and cycle prevention |
+| 4. Categories, templates and assignments | Implemented | Dynamic configuration and XLSX template upload |
+| 5. Excel storage, preview, review and versions | Implemented | GridFS, bounded preview, workflow and version history |
+| 6. Dashboards and analytics | Implemented | Administrative summary and analytics |
+| 7. Notifications, audit, settings and holidays | Implemented | Persistent notification and audit endpoints |
+| 8. UI/accessibility | In progress | Login, dashboard, registration and report upload implemented |
+| 9. Security tests and documentation | In progress | Documentation and baseline build/test pass complete; expanded security/integration suite remains |
 
 ## Current assumptions
 - MongoDB Atlas is the production database and MongoDB local is the development fallback.

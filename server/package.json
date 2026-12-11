@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "seed:admins": "node src/scripts/seedAdministrators.js",
     "test": "vitest run",
     "lint": "eslint src"
   },
@@ -20,9 +21,9 @@
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.18.1",
+    "mongoose": "^9.13.4",
     "multer": "^2.0.2",
-    "nodemailer": "^7.0.6",
+    "nodemailer": "^10.6.6",
     "winston": "^3.17.0",
     "zod": "^4.1.5"
   },
